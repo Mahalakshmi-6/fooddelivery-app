@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeliveryYDost | Swiggy Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo" onclick="showPage('home')">DeliveryDost</div>
+        <div class="search-container">
+            <input type="text" placeholder="Search for Biryani, Pizza...">
+            <i class="fas fa-search"></i>
+        </div>
+        <nav>
+            <a href="javascript:void(0)" onclick="showPage('home')"><i class="fas fa-home"></i> Home</a>
+            <a href="javascript:void(0)" onclick="showPage('cart')"><i class="fas fa-shopping-cart"></i> Cart (<span id="cart-count">0</span>)</a>
+            <a href="javascript:void(0)" onclick="showPage('profile')"><i class="fas fa-user"></i> Profile</a>
+        </nav>
+    </header>
+
+    <main id="home-page" class="page active">
+        <section class="container">
+            <div class="hero-banner">
+                <h1>Hungry? Order now from top restaurants</h1>
+            </div>
+            <div class="grid" id="food-items">
+                </div>
+        </section>
+    </main>
+
+    <section id="cart-page" class="page container">
+        <h2>Your Shopping Cart</h2>
+        <div id="cart-content"></div>
+        <div id="cart-footer" class="hidden">
+            <hr>
+            <h3>Total: ₹<span id="cart-total">0</span></h3>
+            <button class="orange-btn" onclick="showPage('payment')">Proceed to Payment</button>
+        </div>
+    </section>
+
+    <section id="profile-page" class="page container">
+        <div class="profile-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User">
+            <h2>John Doe</h2>
+            <p><strong>Email:</strong> john.doe@swiggy.com</p>
+            <p><strong>Phone:</strong> +91 9876543210</p>
+            <p><strong>Address:</strong> 123, Foodie Lane, Bangalore</p>
+            <button class="orange-btn" style="width: auto;">Edit Profile</button>
+        </div>
+    </section>
+
+    <section id="payment-page" class="page container">
+        <div class="payment-box">
+            <h2>Secure Payment</h2>
+            <p>Pay via Credit/Debit Card</p>
+            <input type="text" placeholder="Card Number" class="input-field">
+            <div class="flex">
+                <input type="text" placeholder="MM/YY" class="input-field">
+                <input type="text" placeholder="CVV" class="input-field">
+            </div>
+            <button class="pay-btn" onclick="confirmPayment()">Pay & Place Order</button>
+        </div>
+    </section>
+
+    <section id="tracking-page" class="page container">
+        <div class="tracking-card">
+            <h2>Order Tracked! <i class="fas fa-motorcycle"></i></h2>
+            <div class="status-steps">
+                <div class="step done">Order Confirmed</div>
+                <div class="step done">Kitchen Preparing</div>
+                <div class="step current">Out for Delivery</div>
+                <div class="step">Delivered</div>
+            </div>
+            <div class="partner-info">
+                <img src="https://cdn-icons-png.flaticon.com/512/2977/2977308.png" width="50">
+                <div>
+                    <h4>Delivery Partner: Rajesh</h4>
+                    <p>⭐ 4.9 | Bike: KA-01-4432</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
